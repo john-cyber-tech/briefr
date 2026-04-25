@@ -1,0 +1,79 @@
+QUARTERLY FINANCIAL PERFORMANCE REPORT
+Q1 2026 — January through March
+Prepared by: Finance Department
+Date: April 10, 2026
+
+EXECUTIVE SUMMARY
+
+The first quarter of 2026 delivered strong results across all major business segments, with total revenue reaching $142.7 million — an 18.4% increase year-over-year. Operating income grew to $31.2 million (21.9% margin), compared to $24.8 million in Q1 2025. Net income attributable to shareholders was $22.6 million, or $1.47 per diluted share, up from $17.1 million ($1.12 per diluted share) in the prior-year period.
+
+Cash and cash equivalents at quarter-end stood at $89.4 million, a $14.2 million increase from December 31, 2025, reflecting strong operating cash generation partially offset by capital expenditures and dividend payments.
+
+REVENUE BREAKDOWN BY SEGMENT
+
+1. Enterprise Software Licences
+   Revenue: $58.3 million (+22.1% YoY)
+   Key driver: Renewal rates remained high at 94%, and three new enterprise agreements were signed with Fortune 500 customers in the healthcare and logistics sectors.
+
+2. Professional Services
+   Revenue: $41.9 million (+14.7% YoY)
+   Key driver: Increased implementation demand following strong software licence growth in Q3–Q4 2025 has flowed into billable consulting hours this quarter.
+
+3. Cloud & Managed Services
+   Revenue: $29.8 million (+19.2% YoY)
+   Key driver: Migration of legacy on-premises customers to the cloud platform continues ahead of schedule. 68 customers completed migration in Q1, versus 51 in Q1 2025.
+
+4. Training & Certification
+   Revenue: $12.7 million (+8.0% YoY)
+   Key driver: Launch of the updated certification programme in February drove a surge in enrolment. Online course completions grew 31% compared to Q1 2025.
+
+COST STRUCTURE AND MARGINS
+
+Total operating expenses for Q1 2026 were $111.5 million, up 16.9% from $95.4 million in Q1 2025. The increase was driven primarily by:
+
+- Cost of Revenue: $52.1 million (36.5% of revenue), up from $44.2 million. Higher headcount in professional services and cloud infrastructure costs contributed to the increase.
+- Sales & Marketing: $28.4 million (19.9% of revenue), reflecting increased investment in demand generation campaigns for the new enterprise product suite.
+- Research & Development: $19.8 million (13.9% of revenue), up 23.4% as the company accelerates investment in AI-driven product features.
+- General & Administrative: $11.2 million (7.8% of revenue), largely flat year-over-year.
+
+Gross margin improved to 63.5% from 62.8% in Q1 2025, driven by higher-margin cloud services now comprising a larger share of the revenue mix.
+
+BALANCE SHEET HIGHLIGHTS
+
+Total assets as of March 31, 2026 were $487.2 million, compared to $461.4 million at December 31, 2025. Key movements included:
+
+- Accounts Receivable: $74.3 million (DSO of 47 days, improved from 52 days at year-end)
+- Deferred Revenue: $112.8 million, representing contracted but unrecognised revenue, up 11.4% from Q4 2025
+- Long-term Debt: $95.0 million, unchanged from year-end. The revolving credit facility remains undrawn.
+- Shareholders' Equity: $241.7 million, up from $224.6 million at December 31, 2025.
+
+CASH FLOW SUMMARY
+
+Operating Cash Flow: $36.8 million
+Capital Expenditures: $(12.1 million) — primarily data centre hardware and leasehold improvements
+Free Cash Flow: $24.7 million
+Dividends Paid: $(7.4 million)
+Share Buybacks: $(3.1 million)
+Net Cash Increase: $14.2 million
+
+OUTLOOK AND GUIDANCE
+
+Based on Q1 results and current pipeline visibility, management is maintaining full-year 2026 guidance:
+
+- Revenue: $570–580 million (+15–17% YoY)
+- Operating Income Margin: 21–22%
+- Diluted EPS: $5.80–$6.00
+- Free Cash Flow: $95–105 million
+
+The company expects Q2 2026 revenue in the range of $138–142 million, reflecting normal seasonal patterns and continued momentum in cloud services. A planned product release in May is expected to support new logo acquisition in the second half of the year.
+
+RISK FACTORS
+
+- Macroeconomic uncertainty and potential enterprise IT budget tightening could slow deal cycles in H2 2026.
+- Increased competition in the AI-driven analytics space may pressure average selling prices.
+- Foreign exchange headwinds from a stronger US dollar impacted international revenue by approximately $2.1 million in Q1; continued FX volatility represents a risk to guidance.
+- Key talent retention, particularly in engineering, remains a priority as competition for AI and cloud expertise intensifies.
+
+CONCLUSION
+
+Q1 2026 demonstrated the company's ability to deliver consistent, profitable growth across all business segments. The transition to a cloud-first revenue model continues to progress, improving both revenue visibility and gross margins. Management remains confident in its full-year targets and will provide further updates at the Q2 earnings call on July 22, 2026.

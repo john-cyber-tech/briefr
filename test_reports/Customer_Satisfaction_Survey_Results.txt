@@ -1,0 +1,139 @@
+ANNUAL CUSTOMER SATISFACTION SURVEY — 2025 RESULTS
+Research & Insights Team
+Published: February 14, 2026
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+METHODOLOGY
+
+The 2025 Annual Customer Satisfaction Survey was conducted between November 10 and December 5, 2025. Invitations were sent to 4,820 contacts across 1,240 active customer accounts. A total of 1,847 responses were received, representing a 38.3% response rate — the highest in five years. Respondents included a mix of executive sponsors (22%), day-to-day users (61%), and IT administrators (17%). Results are weighted by account Annual Recurring Revenue (ARR) to ensure enterprise accounts are proportionally represented.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+KEY METRICS SUMMARY
+
+Net Promoter Score (NPS): +52
+  - Previous year: +44
+  - Industry benchmark (enterprise software): +38
+  - Promoters (score 9–10): 61%
+  - Passives (score 7–8): 30%
+  - Detractors (score 0–6): 9%
+
+Overall Satisfaction (CSAT): 4.3 / 5.0
+  - Previous year: 4.1 / 5.0
+
+Customer Effort Score (CES): 3.9 / 5.0 (higher = easier)
+  - Previous year: 3.6 / 5.0
+
+Renewal Intent: 89% of respondents said they are "likely" or "very likely" to renew
+Expansion Intent: 54% expressed interest in purchasing additional modules or licences
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SATISFACTION BY PRODUCT AREA
+
+                              2025    2024    Change
+Product Reliability           4.5     4.3     +0.2
+Ease of Use                   4.1     3.8     +0.3
+Feature Completeness          3.9     3.8     +0.1
+Performance / Speed           4.2     4.0     +0.2
+Reporting & Analytics         3.7     3.6     +0.1
+Mobile Experience             3.4     3.2     +0.2
+Integration Capabilities      3.8     3.9     -0.1
+API & Developer Experience    4.0     3.7     +0.3
+
+Ease of Use showed the largest year-over-year improvement (+0.3), reflecting the impact of the UX refresh launched in Q2 2025. Integration Capabilities was the only area to decline, driven by feedback from customers attempting to connect with legacy ERP systems not yet covered by native connectors.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SATISFACTION BY CUSTOMER SEGMENT
+
+Enterprise (ARR >$100k):    4.5 / 5.0 (NPS: +61)
+Mid-Market ($25k–$100k ARR): 4.2 / 5.0 (NPS: +49)
+SMB (<$25k ARR):            3.9 / 5.0 (NPS: +38)
+
+Enterprise customers continue to report the highest satisfaction levels, benefiting from dedicated Customer Success Managers and prioritised support SLAs. SMB customers report lower satisfaction, particularly around self-serve onboarding resources and support response times.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TOP STRENGTHS (Open-Text Analysis)
+
+Respondents were asked: "What does our product/service do particularly well?"
+
+1. Reliability and uptime (mentioned by 43% of respondents)
+   "It just works. In three years we've had one outage, and it was resolved within the hour."
+   "Our teams rely on it every day — the reliability gives us peace of mind."
+
+2. Customer support responsiveness (mentioned by 38%)
+   "When we have an issue, it gets resolved fast. Our CSM is responsive and knowledgeable."
+   "Best support experience of any enterprise vendor we work with."
+
+3. Ease of onboarding new users (mentioned by 29%)
+   "We rolled out to 200 new users last quarter with minimal IT involvement."
+
+4. Reporting flexibility (mentioned by 24%)
+   "The custom report builder has saved our ops team hours every week."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TOP IMPROVEMENT AREAS (Open-Text Analysis)
+
+Respondents were asked: "What is the single most important area for us to improve?"
+
+1. Native integrations — particularly SAP, Oracle ERP, and legacy HRIS systems (mentioned by 31%)
+2. Mobile app functionality — offline mode and feature parity with desktop (mentioned by 27%)
+3. Bulk data export and import tools (mentioned by 19%)
+4. In-app help and documentation (mentioned by 17%)
+5. Customisation of notification and alert rules (mentioned by 14%)
+6. Admin dashboard and user management (mentioned by 12%)
+
+The integration gap is the most frequently cited pain point and aligns with the decline in the Integration Capabilities satisfaction score. This has been escalated to the Product team and is under active assessment for the 2026 roadmap.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CHURN RISK SIGNALS
+
+Of the 9% of respondents classified as Detractors (NPS score 0–6), qualitative follow-up interviews were conducted with 41 contacts representing 28 accounts.
+
+Key churn themes identified:
+- 12 accounts cited integration limitations as a primary dissatisfier
+- 9 accounts referenced competitor evaluation (Veeva, Salesforce, ServiceNow)
+- 7 accounts reported unresolved product bugs affecting their workflow
+- 5 accounts expressed concern about pricing following recent renewal negotiations
+- 4 accounts cited insufficient onboarding support at initial deployment
+
+Customer Success has initiated action plans for all 28 flagged accounts. Early retention conversations have been positive for 19 of the 28; 6 remain at elevated risk and are being escalated to VP-level engagement.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BENCHMARKING
+
+Our NPS of +52 compares favourably against:
+- Enterprise software industry average: +38 (Bain & Company, 2025)
+- Direct competitor A (estimated): +44
+- Direct competitor B (estimated): +29
+- Top quartile enterprise software: +60
+
+We are above average and approaching top-quartile performance. Closing the gap to top quartile will require focused improvement in the integration and mobile experience areas that drive the most detractor sentiment.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RECOMMENDATIONS
+
+Based on survey findings, the Research & Insights team recommends the following actions for 2026:
+
+1. PRIORITY: Accelerate integration programme — Allocate dedicated engineering resources to deliver SAP and Oracle ERP connectors by Q3 2026. This single initiative has the highest potential to shift detractors to passives and passives to promoters.
+
+2. HIGH: Invest in mobile experience — Introduce offline mode and close the top-5 feature gap between mobile and desktop. Consider a dedicated mobile squad.
+
+3. MEDIUM: Improve self-serve onboarding for SMB — SMB customers lack CSM support and rely on documentation and in-app guides. Investment here could lift the lowest-scoring segment significantly.
+
+4. MEDIUM: Address open bug backlog — 7 churn-risk accounts cite unresolved bugs. A targeted bug bash focused on accounts flagged by Customer Success would have direct retention impact.
+
+5. ONGOING: Maintain support excellence — Support quality remains our strongest differentiator. Maintain staffing ratios and response SLAs as headcount grows.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CONCLUSION
+
+The 2025 survey results represent meaningful progress across all headline metrics. An NPS of +52 and overall CSAT of 4.3 reflect a product and service that customers genuinely value. The response rate of 38.3% — the highest in five years — signals strong customer engagement and willingness to provide feedback. The clearest opportunity for improvement lies in native integrations, which is both the top-cited pain point and the most impactful lever for reducing detractor sentiment and improving retention. Delivering on integration commitments in 2026 should be treated as a strategic priority.

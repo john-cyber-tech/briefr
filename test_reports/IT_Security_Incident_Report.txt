@@ -1,0 +1,114 @@
+IT SECURITY INCIDENT REPORT
+Incident Reference: INC-2026-0047
+Classification: CONFIDENTIAL — Restricted Distribution
+Prepared by: Information Security Team
+Date: April 8, 2026
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+INCIDENT SUMMARY
+
+On March 27, 2026, the Security Operations Centre (SOC) detected anomalous authentication activity originating from a single employee account that indicated possible credential compromise. Investigation confirmed that an attacker had obtained valid credentials for one employee account and used them to authenticate to the corporate VPN and several internal SaaS applications over a period of approximately 9 hours before detection and containment.
+
+No customer data was accessed or exfiltrated. No production systems or databases were compromised. The attacker's activity was confined to internal collaboration and project management tools. The incident has been resolved, and the affected account has been secured.
+
+Incident Severity: P2 (Significant — contained, no customer impact)
+Status: Closed
+Time to Detect: 9 hours 14 minutes
+Time to Contain (from detection): 23 minutes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TIMELINE OF EVENTS
+
+March 26, 2026
+23:14 UTC — Attacker authenticates to corporate VPN using valid credentials for employee account "J.Morrison@[company].com." Authentication originates from IP address geolocated to Eastern Europe (Romania). The employee is US-based and does not have travel on record. SIEM alert generated but classified as low-priority by automated triage rules (credential appeared valid, MFA was satisfied — see root cause analysis).
+
+23:17 UTC — Attacker accesses Microsoft 365 (email and SharePoint).
+23:41 UTC — Attacker accesses Confluence (internal wiki).
+
+March 27, 2026
+01:03 UTC — Attacker accesses Jira (project management).
+04:22 UTC — Attacker accesses Slack (read-only browsing observed in logs).
+06:55 UTC — Attacker attempts to access AWS console. Access denied — J.Morrison account does not have AWS console access.
+07:12 UTC — Attacker attempts to access production database admin panel. Access denied — IP-restricted, VPN access insufficient.
+08:28 UTC — SOC analyst reviewing overnight SIEM queue flags the geolocation anomaly on the 23:14 authentication event and escalates to Tier 2.
+08:51 UTC — Incident declared. J.Morrison account suspended. VPN session terminated. Active sessions revoked across all SaaS tools.
+09:14 UTC — J.Morrison contacted. Confirms no travel and did not initiate the sessions.
+09:30 UTC — Forensic log preservation initiated. Endpoint scan of J.Morrison's corporate device initiated.
+12:00 UTC — Containment confirmed. All anomalous sessions terminated. No lateral movement identified.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ROOT CAUSE ANALYSIS
+
+1. CREDENTIAL COMPROMISE VIA PHISHING
+
+Investigation of J.Morrison's email history identified a sophisticated phishing email received on March 23, 2026 — four days before the incident. The email spoofed an internal IT notification, directing the user to a convincing replica of the company's SSO login page. J.Morrison entered their credentials on the phishing page.
+
+The phishing domain (ent-portal-[company]-sso[.]com) was registered on March 19, using a privacy-protected registrar. The domain has since been reported and taken down.
+
+2. MFA BYPASS VIA REAL-TIME PHISHING PROXY
+
+The phishing site operated as a real-time adversary-in-the-middle (AiTM) proxy. When J.Morrison entered credentials on the phishing page, the attacker simultaneously submitted them to the genuine SSO portal and relayed the MFA push notification challenge back to the victim. J.Morrison, believing they were completing a legitimate login, approved the MFA push. This gave the attacker a valid session token, bypassing MFA.
+
+This technique defeats time-based OTP (TOTP) and push-notification MFA, but does NOT defeat phishing-resistant MFA methods such as FIDO2/passkeys.
+
+3. DELAYED DETECTION DUE TO AUTOMATED TRIAGE RULE GAP
+
+The initial SIEM alert for impossible travel / geolocation anomaly was automatically downgraded from MEDIUM to LOW by a triage rule that applied a credit to alerts where MFA was successfully completed. This rule was added in 2024 to reduce false-positive volume from employees traveling internationally. However, it inadvertently suppressed a valid high-priority alert in this case. The alert sat in the low-priority queue for 9 hours before human review.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IMPACT ASSESSMENT
+
+Data accessed (confirmed by log analysis):
+- SharePoint: 4 internal project documents (marketing collateral, none confidential)
+- Confluence: 14 pages browsed (engineering wiki content, sprint plans — no credentials or secrets stored in Confluence per policy)
+- Jira: 3 project boards viewed (no sensitive customer or financial data)
+- Slack: Message history browsed in 2 public channels and 1 private channel (the employee's own)
+- Email: Inbox accessed; no evidence of emails read or exfiltrated (email DLP logs reviewed)
+
+Data exfiltrated: None confirmed. Network egress logs show no outbound data transfer beyond normal web traffic during the incident window.
+
+Customer impact: None. Customer data is isolated in production environments not accessible from the attacker's access level.
+
+Financial impact: No direct financial impact identified. Estimated internal remediation cost: $28,000 (SOC overtime, forensic tooling, employee productivity loss).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REMEDIATION ACTIONS TAKEN
+
+Immediate (completed by April 2, 2026):
+- Affected account credentials reset; all sessions invalidated
+- SIEM triage rule updated: geolocation anomaly alerts with unusual country-of-origin no longer auto-downgraded even when MFA passed
+- All employees notified of AiTM phishing campaign targeting the organisation; fresh security awareness communication issued
+- Phishing domain reported to registrar and major browser safe-browsing lists; domain taken down April 1
+
+Short-term (target: May 31, 2026):
+- Pilot FIDO2/passkey authentication for 200 high-risk role employees (executives, engineers with production access, finance team)
+- Evaluate Conditional Access policies to block VPN authentication from high-risk geographies for accounts without registered international travel
+- Deploy Email Link Rewriting for all inbound external links to intercept known phishing infrastructure at click-time
+
+Medium-term (target: Q3 2026):
+- Full organisation rollout of FIDO2/passkeys as primary MFA method, replacing push-notification MFA
+- Red team exercise specifically targeting AiTM phishing resistance
+- Annual phishing simulation programme expanded to quarterly cadence
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LESSONS LEARNED
+
+1. Push-notification MFA provides meaningful protection against credential stuffing but is vulnerable to real-time phishing proxies. Phishing-resistant MFA (FIDO2/passkeys) should be treated as the security standard, not an upgrade.
+
+2. SIEM triage rules designed to reduce false positives must be reviewed for unintended suppression of true positives. Any rule that downsamples a positive signal (rather than just enriching context) requires documented justification and regular review.
+
+3. Rapid containment is achievable. Once the incident was declared, the 23-minute containment time demonstrates the effectiveness of practiced response procedures. The 9-hour detection gap is the area for improvement, not the response.
+
+4. No customer data was at risk because production data stores are properly isolated from collaboration tools and require separate, higher-privilege access paths. Data segmentation architecture performed as designed.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CONCLUSION
+
+Incident INC-2026-0047 was a sophisticated but ultimately contained security incident. The attacker obtained valid credentials and bypassed standard MFA using an adversary-in-the-middle phishing technique, gaining access to internal collaboration tools for approximately 9 hours. No customer data was compromised and no production systems were accessed. Detection was delayed by a SIEM triage rule gap that has been corrected. The incident has accelerated the organisation's planned migration to phishing-resistant FIDO2 authentication and highlights the need for regular review of automated detection logic. The Information Security team will present a full debrief to the Audit Committee at the May 2026 meeting.

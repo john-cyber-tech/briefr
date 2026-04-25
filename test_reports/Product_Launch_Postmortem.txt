@@ -1,0 +1,114 @@
+POST-LAUNCH REVIEW: PLATFORM v4.0
+Product & Engineering Team
+Review Date: March 21, 2026
+Launch Date: February 3, 2026
+
+════════════════════════════════════════════════════
+
+OVERVIEW
+
+This document captures a structured retrospective on the Platform v4.0 launch, which occurred on February 3, 2026. The release represented the most significant product update in three years, introducing a redesigned user interface, a new real-time collaboration module, and the first production release of the AI Assist feature set. This post-launch review covers the period from launch day through March 14, 2026 (six weeks post-launch).
+
+Overall assessment: The launch achieved its primary business objectives and the product has been well received by customers. However, the launch process itself revealed several process and communication gaps that this review will document for improvement in future releases.
+
+════════════════════════════════════════════════════
+
+WHAT WENT WELL
+
+1. FEATURE ADOPTION EXCEEDED PROJECTIONS
+
+Real-time Collaboration (co-editing, presence indicators, comment threads):
+- 38% of active accounts have used collaboration features within six weeks
+- Target was 25% by end of Q1 2026
+- Power users in enterprise accounts driving adoption; viral spread within teams observed
+
+AI Assist (in-app suggestions, natural language search, auto-categorisation):
+- 51% opt-in rate among users presented with the feature onboarding flow
+- Users who engage with AI Assist show 23% higher session frequency (7-day post-adoption)
+- Support team reports that AI Assist is cited positively in 14% of recent NPS survey free-text responses
+
+2. ZERO-DOWNTIME DEPLOYMENT ACHIEVED
+
+The engineering team executed the deployment using a blue/green switching strategy with feature flags. The transition occurred over a 4-hour window on February 3 with no customer-facing downtime. This was the first major release where zero-downtime deployment was achieved end-to-end, validating the investment made in deployment infrastructure through 2025.
+
+3. ROLLBACK READINESS PROVED VALUABLE
+
+A critical bug was identified in the new data export pipeline at hour 6 post-launch. Because rollback automation was in place, the feature (not the whole release) was remotely disabled within 11 minutes of detection. The affected 6% of customers who had attempted an export received proactive communication within 20 minutes, and the fix was redeployed 4 hours later. Customer feedback on the incident response was overwhelmingly positive.
+
+4. CUSTOMER SUCCESS READINESS
+
+Customer Success and Support teams were well-prepared. A "Launch Readiness" programme run in January included live product training for all 84 CSMs and support agents, a new knowledge base covering 200+ anticipated questions, and a dedicated Slack channel for launch-day escalations. Support ticket volume in week 1 was 12% below forecast.
+
+════════════════════════════════════════════════════
+
+WHAT DID NOT GO WELL
+
+1. MIGRATION TOOL FAILURES FOR LEGACY CONFIGURATION DATA
+
+The automated migration tool for transferring customer configuration data from v3.x to v4.0 format had a 7% failure rate affecting 87 accounts. Root cause: Edge cases in configuration schemas used by customers who had been on the platform since before v2.0 were not covered in migration tool testing. The test dataset used in QA was too clean and did not represent the full diversity of production configuration states.
+
+Impact: 87 accounts required manual migration assistance from the engineering team, consuming approximately 340 hours of engineering time in the first three weeks post-launch. Customer disruption was minimal (configurations were rolled back to v3 state while migration was corrected) but customer confidence was impacted for affected accounts.
+
+Resolution: Migration tool patched February 9. All 87 accounts successfully migrated by February 19. Post-incident review identified 14 additional edge-case schema variants now covered in testing.
+
+Preventive action for future: Production data sampling should be used to generate representative QA migration datasets. A "migration canary" approach (running migration against a 1% sample of production accounts 48 hours before full migration) will be adopted.
+
+2. INTERNAL COMMUNICATION BREAKDOWN ON LAUNCH TIMING
+
+The final go/no-go decision to proceed with the February 3 launch was made on January 31. However, the Sales team was not notified of the confirmed date until February 1 — leaving only one business day for account executives to brief customers before launch. Several enterprise customers expressed frustration at receiving automated launch emails before their AE had spoken to them.
+
+Three enterprise accounts specifically noted the communication timing as a negative in post-launch check-in calls. One account (TierPoint, ARR: $210k) escalated to their VP of Customer Success, who handled the conversation directly.
+
+Root cause: No defined step in the launch runbook required notifying Sales of the confirmed go-live date with sufficient lead time. Sales was treated as a "downstream recipient" of launch communications rather than an active stakeholder in the launch process.
+
+Preventive action: Go/no-go decisions will be communicated to Sales leadership at least 5 business days before launch. Sales team will be included in the Launch Readiness Review meeting.
+
+3. PERFORMANCE DEGRADATION UNDER PEAK LOAD — WEEK 2
+
+On February 10–11 (the first Monday–Tuesday following launch, when enterprise usage peaks), the platform experienced elevated API response times averaging 2.8 seconds for dashboard loads, against a 500ms target. No formal incident was declared (the platform remained operational) but performance was visibly degraded for approximately 18 hours.
+
+Root cause: The real-time collaboration feature introduced a new class of WebSocket connections that were not included in load testing projections. At peak on February 10, active WebSocket connections were 4.2x the modelled maximum. Auto-scaling policies were not configured to respond to WebSocket connection load — only to CPU and memory metrics.
+
+Resolution: Auto-scaling policies updated February 11. Additional capacity pre-provisioned. Performance returned to target within 6 hours of the fix.
+
+Preventive action: Load testing must explicitly model all new connection types introduced in a release. WebSocket-specific auto-scaling metrics added to infrastructure monitoring.
+
+4. DOCUMENTATION PUBLISHED AFTER LAUNCH
+
+Product documentation for v4.0 features was not fully published until February 7 — four days after launch. Customers attempting to access help documentation in the first days after launch encountered either stub articles or v3.x content that was no longer accurate.
+
+Support ticket analysis confirms documentation gaps were a contributing factor in approximately 19% of week-1 support tickets.
+
+Preventive action: Documentation freeze and publication must be a launch-blocking requirement in the release checklist.
+
+════════════════════════════════════════════════════
+
+METRICS SUMMARY (6 WEEKS POST-LAUNCH)
+
+Metric                          Target      Actual      Status
+────────────────────────────────────────────────────────────────
+DAU (week 6)                    +15% vs Q4  +19%        EXCEEDED
+Feature adoption (collab)       25% by EoQ  38%         EXCEEDED
+AI Assist opt-in rate           30%         51%         EXCEEDED
+Customer churn (30-day post)    <0.5%       0.3%        MET
+Support ticket volume (wk 1)    Baseline    -12%        EXCEEDED
+P0/P1 incidents (30 days)       0           1*          NEAR MISS
+API p95 latency (steady state)  <500ms      <450ms      MET
+
+*The data export bug on launch day was classified as P1. Resolved within 4 hours.
+
+════════════════════════════════════════════════════
+
+PROCESS IMPROVEMENTS FOR NEXT MAJOR RELEASE
+
+1. Production data sampling for migration QA — Owner: QA Lead — Target: By v4.1 release
+2. Sales notified 5+ business days before confirmed launch date — Owner: PMO — Process change effective immediately
+3. WebSocket and new connection types explicitly load-tested — Owner: Engineering — Target: By v4.1 release
+4. Documentation published at T-3 days (launch-blocking) — Owner: Technical Writing Lead — Process change effective immediately
+5. "Migration canary" 1% pre-flight for data migrations — Owner: Engineering — Target: By v4.2 release
+
+════════════════════════════════════════════════════
+
+CONCLUSION
+
+Platform v4.0 was a successful launch by the metrics that matter most: customers are using and valuing the new features, adoption is ahead of plan, and the platform is stable. The engineering team deserves recognition for the zero-downtime deployment and rapid incident response that have set a new standard for execution quality. At the same time, the process failures — particularly around migration QA coverage, sales communication lead times, and documentation readiness — represent clear and addressable gaps. The action items from this review will be tracked in Jira and reviewed at the v4.1 launch readiness meeting. The goal is for v4.1 to repeat the strengths of this launch while eliminating the avoidable friction points.
